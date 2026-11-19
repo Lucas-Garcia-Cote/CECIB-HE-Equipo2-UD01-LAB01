@@ -34,14 +34,14 @@ qué riesgo supone y qué tiene que hacer el cliente.*
 
 | Campo | Valor |
 |---|---|
-| Equipo | [ ] |
-| Operador / Investigador / Documentalista | [ ] / [ ] / [ ] |
-| Fecha | [ ] |
-| IP de Kali | [10.0.1.__] |
-| IP de DC-1 (objetivo) | [10.0.1.__] |
+| Equipo | 2 |
+| Operador / Investigador / Documentalista | Fernando / Javier / Lucas |
+| Fecha | 19/11/2026 |
+| IP de Kali | 10.0.1.14 |
+| IP de DC-1 (objetivo) | 10.0.1.13 |
 | Permitido | Solo la IP de DC-1: escaneo, análisis web, explotación y escalada |
 | Prohibido | Cualquier otra IP, la red del centro, la denegación de servicio |
-| ¿La IP de DC-1 está en `10.0.1.0/24`? | [Sí / No] |
+| ¿La IP de DC-1 está en `10.0.1.0/24`? | Sí |
 
 ---
 
@@ -57,18 +57,12 @@ que va a pasar. Si no sabéis escribirlo, preguntad a la IA qué hace el comando
 
 | Comando | Qué esperamos | Qué ha salido (lo importante) | Captura |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [n.º] |
-| [ ] | [ ] | [ ] | [n.º] |
+| `sudo netdiscover -i eth1 -r 10.0.1.0/24` | Una lista de las diferentes IPs que se estén utilizando actualmente dentro de esa red. En este caso solo encontraremos una, que será la dirección IP de la máquina DC-1 | La IP de la máquina DC-1 (10.0.1.13) | 1 |
+| `nmap -sC -sV 10.0.1.13` | Una lista con los diferentes puertos abiertos, los servicios que se atribuyen a cada uno, y la versión de estos servicios | Puerto 22-SSH-6.0p1 / 80-HTTP-Apache 2.2.22 / 111-rpcbind-2-4 | 2 |
 
-**Servicios encontrados:** [puerto · servicio · versión]
 
-**¿Qué servicio parece más interesante y por qué?** [ ]
+**¿Qué servicio parece más interesante y por qué?** El servicio **SSH**, ya que es muy común que se utilice este servicio para intentar acceder a los equipos de forma remota
 
-> **Ejemplo de fila bien rellenada:**
->
-> | Comando | Qué esperamos | Qué ha salido | Captura |
-> |---|---|---|---|
-> | `nmap -sV 10.0.1.5` | Ver los puertos abiertos y la versión de cada servicio | 22 SSH, 80 HTTP (Apache con Drupal 7), 111 rpcbind | 2 |
 
 ### Fase 2 · Vulnerabilidades: ¿qué tiene un fallo conocido?
 
@@ -77,7 +71,7 @@ que va a pasar. Si no sabéis escribirlo, preguntad a la IA qué hace el comando
 
 | Comando o fuente consultada | Qué esperamos | Qué ha salido | Captura |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [n.º] |
+|  |  |  | 3 |
 
 **Vulnerabilidad elegida (CVE) y qué permite hacer:** [ ]
 
@@ -88,7 +82,7 @@ que va a pasar. Si no sabéis escribirlo, preguntad a la IA qué hace el comando
 
 | Comando | Qué esperamos | Qué ha salido | Captura |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [n.º] |
+|  | [ ] | [ ] | 4 |
 
 **¿Con qué usuario hemos entrado?** [ ]
 **¿Por qué no somos administradores todavía?** [ ]
@@ -100,7 +94,7 @@ que va a pasar. Si no sabéis escribirlo, preguntad a la IA qué hace el comando
 
 | Comando | Qué esperamos | Qué ha salido | Captura |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [n.º] |
+| [ ] | [ ] | [ ] | 5 |
 
 **¿Qué fallo de configuración nos ha permitido escalar?** [ ]
 **Usuario final:** [ ]
@@ -143,7 +137,7 @@ Cada integrante añade al menos una fila con su bitácora.
 
 ## Antes de entregar
 
-- [ ] Las cuatro fases tienen al menos un comando con lo que esperábamos, lo que salió y una captura.
+- [] Las cuatro fases tienen al menos un comando con lo que esperábamos, lo que salió y una captura.
 - [ ] Cada fallo tiene causa, gravedad, corrección y detección.
 - [ ] Está escrito el resumen del apartado 1.
 - [ ] Cada integrante ha rellenado su fila de IA.
